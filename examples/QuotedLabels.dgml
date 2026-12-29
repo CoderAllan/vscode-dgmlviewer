@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DirectedGraph GraphDirection="LeftToRight" xmlns="http://schemas.microsoft.com/vs/2009/dgml">
+  <Nodes>
+    <Node Id="What's next?" Label="It's a change you'd like to make&#xA;C:\notes" Description="Don't lose the label's punctuation." FontSize="13" Bounds="10,20,240,60" />
+    <Node Id="O'Brien" FontSize="13" Bounds="530,20,120,60" />
+  </Nodes>
+  <Links>
+    <Link Source="What's next?" Target="O'Brien" Label="What's O'Brien's budget in $$?" />
+  </Links>
+</DirectedGraph>

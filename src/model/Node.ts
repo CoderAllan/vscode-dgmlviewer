@@ -59,15 +59,10 @@ export class Node extends BaseElement {
   public toJsString(): string {
     const jsStringProperties: string[] = [];
     const titleElements: string[] = [];
-    if (this.id !== undefined) { jsStringProperties.push(`id: '${this.id}'`); }
-    let label = this.convertNewlines(this.label);
-    if (label !== '' && label !== undefined) {
-      jsStringProperties.push(`label: '${label}'`);
-      titleElements.push(`Label: ${this.removeNewLines(label)}`);
-    } else {
-      jsStringProperties.push(`label: '${this.id}'`);
-      titleElements.push(`Label: ${this.id}`);
-    }
+    if (this.id !== undefined) { jsStringProperties.push(`id: ${JSON.stringify(this.id)}`); }
+    const label = this.convertNewlines(this.label) || this.id;
+    jsStringProperties.push(`label: ${JSON.stringify(label)}`);
+    titleElements.push(`Label: ${this.removeNewLines(label)}`);
     const description = this.convertNewlines(this.description);
     if (this.description !== undefined) {
       titleElements.push(`Description: ${this.removeNewLines(description)}`);
@@ -102,14 +97,14 @@ export class Node extends BaseElement {
       });
     }
     if (referencePropertyValue !== undefined) {
-      jsStringProperties.push(`filepath: '${referencePropertyValue}'`);
+      jsStringProperties.push(`filepath: ${JSON.stringify(referencePropertyValue)}`);
       titleElements.push(`Filepath: ${referencePropertyValue}`);
     }
     else {
       jsStringProperties.push(`filepath: ''`);
     }
     if (this.parent !== undefined) {
-      jsStringProperties.push(`parent: '${this.parent}'`);
+      jsStringProperties.push(`parent: ${JSON.stringify(this.parent)}`);
     }
     if (this.hasChildren) {
       jsStringProperties.push(`labelvalign: 'top'`);
@@ -118,8 +113,7 @@ export class Node extends BaseElement {
       jsStringProperties.push(`labelvalign: 'center'`);
     }
     if (this.showPopupsOverNodesAndEdges && titleElements.length > 0) {
-      let title = titleElements.join('<br>\\n').replace("'", "\\'");
-      jsStringProperties.push(`title: '${title}'`);
+      jsStringProperties.push(`title: ${JSON.stringify(titleElements.join('<br>\n'))}`);
     }
     return `{ data: {${jsStringProperties.join(', ')}}${position}}`;
   }
@@ -145,17 +139,13 @@ export class Node extends BaseElement {
     if (text === undefined || text.length === 0) {
       return '';
     }
-    text = text.split('&#xD;&#xA;').join('\\n');
-    text = text.split('&#xA;').join('\\n');
-    text = text.split('&#xD;').join('\\n');
-    return text;
+    return text.replace(/&#xD;&#xA;|&#xA;|&#xD;/g, '\n');
   }
 
   private removeNewLines(text: string | undefined): string {
     if (text === undefined || text.length === 0) {
       return '';
     }
-    text = text.split('\\n').join(' ');
-    return text;
+    return text.split('\n').join(' ');
   }
 }

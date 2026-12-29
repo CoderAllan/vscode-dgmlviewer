@@ -32,18 +32,18 @@ export class Edge extends BaseElement {
     const jsStringProperties: string[] = [];
     const titleElements: string[] = [];
     if (this.label !== undefined) {
-      jsStringProperties.push(`label: '${this.label.replace("'", "\\'")}'`);
+      jsStringProperties.push(`label: ${JSON.stringify(this.label)}`);
       titleElements.push(`Label: ${this.label}`);
     }
     else {
       jsStringProperties.push(`label: ''`);
     }
     if (this.source !== undefined) {
-      jsStringProperties.push(`source: '${this.source}'`);
+      jsStringProperties.push(`source: ${JSON.stringify(this.source)}`);
       titleElements.push(`Source: ${this.sourceLabel !== undefined ? this.sourceLabel : this.source}`);
     }
     if (this.target !== undefined) {
-      jsStringProperties.push(`target: '${this.target}'`);
+      jsStringProperties.push(`target: ${JSON.stringify(this.target)}`);
       titleElements.push(`Target: ${this.targetLabel !== undefined ? this.targetLabel : this.target}`);
     }
     // if (this.visibility !== undefined) { jsStringProperties.push(`hidden: ${this.visibility}`); }
@@ -60,8 +60,7 @@ export class Edge extends BaseElement {
     this.pushValueStyling(this.strokeThickness, this.categoryRef, this.basedOnCategoryRef, this.categoryRef?.strokeThickness, 'link', 'strokethickness', jsStringProperties, 'width', '1');
 
     if (this.showPopupsOverNodesAndEdges && titleElements.length > 0) {
-      let title = titleElements.join('<br>\\n').replace("'", "\\'");
-      jsStringProperties.push(`title: '${title}'`);
+      jsStringProperties.push(`title: ${JSON.stringify(titleElements.join('<br>\n'))}`);
     }
     if (this.categoryRef !== undefined && this.categoryRef.isContainment) {
       return ''; // if the edge has a containment category then no edge element should be created
