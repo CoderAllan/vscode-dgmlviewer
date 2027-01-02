@@ -143,13 +143,13 @@
     "@types/glob": "^9.0.0",
     "@types/node": "^26.6.12",
     "@types/vscode": "^1.150.0",
-    "ts-loader": "^10.0.0",
+    "ts-loader": "^10.0.2",
     "typescript": "^7.1.2",
     "webpack": "^5.114.5",
     "webpack-cli": "^8.0.0"
   },
   "dependencies": {
-    "js-base64": "^3.9.11",
+    "js-base64": "^3.9.12",
     "xml-parser": "^1.2.1"
   }
 }
