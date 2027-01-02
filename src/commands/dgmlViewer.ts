@@ -124,9 +124,7 @@ export class DgmlViewer {
 
   private generateJavascriptContent(nodesJson: string, edgesJson: string): string {
     const templateJsFilename = DgmlViewer._name + '_Template.js';
-    let template = fs.readFileSync(this.extensionContext?.asAbsolutePath(path.join('templates', templateJsFilename)), 'utf8');
-    let jsContent = template.replace('var nodeElements = [];', `var nodeElements = [${nodesJson}];`);
-    jsContent = jsContent.replace('var edgeElements = [];', `var edgeElements = [${edgesJson}];`);
+    let jsContent: string = fs.readFileSync(this.extensionContext?.asAbsolutePath(path.join('templates', templateJsFilename)), 'utf8');
     jsContent = jsContent.replace('\'shape\': \'round-rectangle\',', `'shape': '${this.config.nodeShape}',`);
     jsContent = jsContent.replace('const edgeArrowType = \'triangle\' // edge arrow to type', `const edgeArrowType = '${this.config.edgeArrowToType}' // edge arrow to type}`);
     jsContent = jsContent.replace('ctx.strokeStyle = \'blue\'; // graph selection guideline color', `ctx.strokeStyle = '${this.config.graphSelectionGuidelineColor}'; // graph selection guideline color`);
@@ -135,7 +133,9 @@ export class DgmlViewer {
     jsContent = jsContent.replace('selectionCanvasContext.lineWidth = 2;', `selectionCanvasContext.lineWidth = ${this.config.graphSelectionWidth};`);
     jsContent = jsContent.replace("const defaultLayout = ''; // The graph layout from the dgml file itself", `const defaultLayout = '${this.config.defaultLayout}'; // The graph layout from the dgml file itself`);
     jsContent = jsContent.replace('const defaultZoom = 1.25;', `const defaultZoom = ${this.zoom};`);
-    return jsContent;
+    // Insert graph data last, without interpreting replacement patterns such as $$ in labels.
+    return jsContent.replace(/var (node|edge)Elements = \[\];/g, (_, kind) =>
+      `var ${kind}Elements = [${kind === 'node' ? nodesJson : edgesJson}];`);
   }
 
   private generateHtmlContent(webview: vscode.Webview, outputJsFilename: string): string {

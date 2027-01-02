@@ -9,11 +9,11 @@
 		"sourceMap": true,
 		"rootDir": "src",
     "strict": true,
-    "baseUrl": ".",
+    "types": ["node"],
     "paths": {
-      "@commands": ["src/commands"],
-      "@model": ["src/model"],
-      "@src": ["src"]
+      "@commands": ["./src/commands"],
+      "@model": ["./src/model"],
+      "@src": ["./src"]
     }
 	},
 	"exclude": [
